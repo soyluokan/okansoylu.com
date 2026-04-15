@@ -17,8 +17,10 @@
         </div>
 
         <nav>
-            <ul>
-                <li class="active"><a href="#security">Siber Güvenlik</a></li>
+            <ul id="blog-filters">
+                <li class="active"><a href="#" data-filter="all">Tüm Yazılar</a></li>
+                <li><a href="#" data-filter="web">Web Güvenliği</a></li>
+                <li><a href="#" data-filter="network">Ağ Güvenliği</a></li>
             </ul>
         </nav>
 
@@ -31,7 +33,7 @@
 
     <main>
         <div class="blog-container">
-            <div class="project-item">
+            <div class="project-item" data-category="network">
                 <div class="project-image">
                     <img src="images/mtsploit-logo.png" alt="Metasploit Logo" />
                 </div>
@@ -48,13 +50,32 @@
                 </div>
             </div>
 
+            <div class="project-item" data-category="web">
+                <div class="project-image">
+                    <div style="background-color: #ff6633; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                        <span style="color: white; font-weight: 700; font-size: 1.5rem;">PortSwigger</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="#post2">PortSwigger: XML Encoding ile WAF Atlatma (SQLi) ↗</a></h3>
+                    <p>PortSwigger Web Security Academy üzerinde çözdüğüm "SQL injection bypassing WAF via XML encoding" laboratuvarının detaylı çözümü. WAF kurallarını aşarak veritabanından nasıl veri sızdırıldığını adım adım inceliyoruz.</p>
+                    <div class="tech-stack">
+                        <span>Web Security</span>
+                        <span>SQL Injection</span>
+                        <span>WAF Bypass</span>
+                        <span>Burp Suite</span>
+                        <span>XML</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Tam blog yazısı -->
             <article id="post1" class="blog-post" style="display: none;">
                 <div class="post-header">
                     <h2>Metasploitable 2: SSH Güvenlik Testi</h2>
                     <div class="post-meta">
                         <span class="post-date">15 Mart 2024</span>
-                        <span class="post-category">Siber Güvenlik</span>
+                        <span class="post-category">Ağ Güvenliği</span>
                     </div>
                 </div>
                 <div class="post-content">
@@ -69,7 +90,7 @@
                         <li>Parola: msfadmin</li>
                     </ul>
                     
-                    <p>Bu bilgilerle sisteme giriş yaptıktan sonra, hedef sistemin ağ bilgilerini öğrenmek için terminal üzerinde <code>ipconfig</code> komutunu çalıştırdık:</p>
+                    <p>Bu bilgilerle sisteme giriş yaptıktan sonra, hedef sistemin ağ bilgilerini öğrenmek için terminal üzerinde <strong>ipconfig</strong> komutunu çalıştırdık:</p>
                     
                     <img src="images/msf-2.JPG" alt="IP Konfigürasyonu" class="post-image">
                     
@@ -88,7 +109,7 @@
                         <li><code>-O</code>: İşletim sistemi tespiti yapar</li>
                     </ul>
 
-                    <p>Bu parametreler dışında Nmap'in çok daha fazla özelliği bulunmaktadır. Terminal üzerinde <code>nmap --help</code> komutunu çalıştırarak tüm parametrelere ve detaylı açıklamalarına ulaşabilirsiniz.</p>
+                    <p>Bu parametreler dışında Nmap'in çok daha fazla özelliği bulunmaktadır. Terminal üzerinde <strong>nmap --help</strong> komutunu çalıştırarak tüm parametrelere ve detaylı açıklamalarına ulaşabilirsiniz.</p>
                     
                     <img src="images/msf-4.JPG" alt="Nmap Tarama Sonuçları" class="post-image">
                     
@@ -132,23 +153,149 @@
                     </ul>
                 </div>
             </article>
+
+            <!-- 2. Blog Yazısı (PortSwigger) -->
+            <article id="post2" class="blog-post" style="display: none;">
+                <div class="post-header">
+                    <h2>PortSwigger: XML Encoding ile WAF Atlatma</h2>
+                    <div class="post-meta">
+                        <span class="post-date">16 Nisan 2024</span>
+                        <span class="post-category">Web Güvenliği / PortSwigger</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div style="background: rgba(100, 255, 218, 0.05); border-left: 4px solid var(--green); padding: 15px 20px; margin-bottom: 30px; border-radius: 0 4px 4px 0;">
+                        <h4 style="color: var(--white); margin-bottom: 10px; font-size: 16px;">📌 Lab Özeti</h4>
+                        <ul style="list-style-type: none; padding-left: 0; margin-bottom: 0; font-size: 15px; color: var(--light-slate);">
+                            <li style="margin-bottom: 8px;"><strong style="color: var(--lightest-slate);">Zafiyet Türü:</strong> SQL Injection (SQL Enjeksiyonu)</li>
+                            <li style="margin-bottom: 8px;"><strong style="color: var(--lightest-slate);">Genel Konu / Hedef:</strong> Web Application Firewall (WAF) kurallarını aşarak veritabanından yönetici (administrator) şifresini sızdırmak.</li>
+                            <li style="margin-bottom: 8px;"><strong style="color: var(--lightest-slate);">Kullanılan Yöntem:</strong> XML Entity Encoding (Zararlı SQL komutunu XML ile şifreleyerek WAF'tan gizleme)</li>
+                            <li><strong style="color: var(--lightest-slate);">Kullanılan Araç:</strong> Burp Suite</li>
+                        </ul>
+                    </div>
+                
+                    <p>Bu yazımda, PortSwigger Web Security Academy platformunda bulunan <strong>"SQL injection bypassing WAF via XML encoding"</strong> isimli laboratuvarın çözümünü adım adım anlatacağım.</p>
+
+                    <h3>Laboratuvarın Konusu ve Amacı</h3>
+                    <p>Bu laboratuvarda, uygulamanın stok kontrol (stock check) özelliğinde bir SQL Injection zafiyeti bulunmaktadır. Veritabanından dönen sonuçlar doğrudan uygulamanın yanıtında (response) kullanıcıya ulaştığı için, veritabanındaki diğer tablolardan (örneğin kullanıcı bilgileri) veri çekmek amacıyla <strong>UNION saldırısı</strong> kullanılabilir. Veritabanında, kayıtlı kullanıcıların adlarını ve şifrelerini içeren bir <strong>users</strong> tablosu mevcuttur.</p>
+                    <p>Laboratuvarı çözmek için temel hedefimiz: Sistemde bulunan <strong>Web Application Firewall'u (WAF) atlatmak</strong>, <strong>administrator</strong> hesabının şifresini elde etmek ve bu hesaba başarılı bir şekilde giriş yapmaktır.</p>
+
+                    <h3>1. Zafiyetin Tespiti ve WAF Engeli</h3>
+                    <p>Uygulamada bir ürünün stok durumunu kontrol ettiğimizde giden isteği Burp Suite ile araya girerek (intercept) incelediğimizde, uygulamanın sunucuya XML formatında bir veri gönderdiğini görüyoruz.</p>
+                    <p>XML içerisindeki <strong>&lt;storeId&gt;</strong> parametresine bir tırnak işareti (<strong>'</strong>) ekleyerek basit bir SQL Injection denemesi yaptığımızda, sistemin arka planında çalışan WAF (Web Application Firewall) devreye giriyor ve bize <strong>"Attack detected"</strong> (Saldırı tespit edildi) şeklinde bir hata döndürüyor.</p>
+                    
+                    <img src="images/TIRNAK ATTIK.JPG" alt="WAF Attack Detected" class="post-image" style="border: 1px solid #333;">
+
+                    <h3>2. XML Encoding ile WAF Kurallarını Atlatma</h3>
+                    <p>WAF'lar genellikle belirli karakter dizilerini veya SQL komutlarını (SELECT, UNION, vb.) kara liste (blacklist) yöntemiyle engellerler. Ancak, veriler XML formatında gönderildiği için XML'in bize sunduğu kodlama (encoding) avantajından faydalanabiliriz. Backend sistemi, XML'i parse ederken (çözümlerken) encode edilmiş karakterleri orijinal hallerine çevirecektir; ancak WAF bu encode edilmiş değerleri algılayamadığı için isteği zararsız sanıp geçişine izin verecektir.</p>
+
+                    <p>Tüm zararlı payload'umuz olan UNION SELECT komutumuzu şu şekilde XML entity encoding işlemine tabi tutuyoruz:</p>
+                    <code>1 &amp;#x55;NION &amp;#x53;ELECT username || &amp;#x27;~&amp;#x27; || password FROM users</code>
+
+                    <h3>3. Sonuç ve Yönetici Parolasının Elde Edilmesi</h3>
+                    <p>Encode edilmiş payload'umuzu isteğe yerleştirip gönderdiğimizde, WAF bunu standart bir XML verisi olarak görüp engellemiyor. İstek backend'e ulaşıyor, XML parser kodu çözüp SQL sorgusunu çalıştırıyor ve <strong>users</strong> tablosundaki tüm kullanıcı adları ile şifreleri ekrana yansıtıyor.</p>
+                    
+                    <img src="images/PAYLOAD ÇIKTISI.JPG" alt="WAF Bypassed" class="post-image" style="border: 1px solid #333;">
+
+                    <p>Bu ekran görüntüsünden de anlaşılacağı üzere, WAF başarıyla atlatılmış ve sistemdeki <strong>administrator</strong> kullanıcısının parolasına ulaşılmıştır. Daha sonra bu parola ile admin paneline giriş yapılarak laboratuvar başarıyla tamamlanmıştır.</p>
+                </div>
+            </article>
         </div>
     </main>
 
-    <div class="white-line">© 2024 <span>OKAN S.</span></div>
+    <div class="white-line">© 2026 <span>OKAN S.</span></div>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="image-modal-close">&times;</span>
+        <img class="image-modal-content" id="modalImg">
+        <div id="caption" class="image-modal-caption"></div>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Blog yazısı görüntüleme
-            document.querySelector('.project-content h3 a').addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelector('.project-item').style.display = 'none';
-                document.querySelector('#post1').style.display = 'block';
+            // Blog yazıları için dinamik görüntüleme
+            const projectLinks = document.querySelectorAll('.project-content h3 a');
+            
+            projectLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    
+                    // Tüm proje kartlarını gizle
+                    const projectItems = document.querySelectorAll('.project-item');
+                    projectItems.forEach(item => {
+                        item.style.display = 'none';
+                    });
+                    
+                    // Sadece seçili olan blog içeriğini göster
+                    document.querySelector(targetId).style.display = 'block';
+                });
             });
 
             // Ana sayfaya dönüş için sosyal medya ikonlarındaki ev ikonuna tıklama
             document.querySelector('.social-links a').addEventListener('click', function() {
                 window.location.href = 'index.html';
+            });
+
+            // Kategori filtreleme
+            const filterLinks = document.querySelectorAll('#blog-filters a');
+            
+            filterLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Aktif sınıfını menüde güncelle
+                    document.querySelector('#blog-filters li.active').classList.remove('active');
+                    this.parentElement.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    // Eğer açık bir blog yazısı varsa gizle
+                    document.querySelectorAll('.blog-post').forEach(post => {
+                        post.style.display = 'none';
+                    });
+
+                    // Proje (blog) kartlarını filtreye göre göster/gizle
+                    const projectItems = document.querySelectorAll('.project-item');
+                    projectItems.forEach(project => {
+                        if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                            project.style.display = ''; // CSS'teki orijinal varsayılan değere (grid) döner
+                        } else {
+                            project.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Resimlere tıklama (Lightbox Açma)
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById("modalImg");
+            const captionText = document.getElementById("caption");
+            
+            document.querySelectorAll('.post-image').forEach(img => {
+                img.addEventListener('click', function() {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                    captionText.innerHTML = this.alt;
+                    // Kalite artırımı (tarayıcı render hint)
+                    modalImg.style.imageRendering = "high-quality";
+                    modalImg.style.imageRendering = "-webkit-optimize-contrast";
+                });
+            });
+
+            // Modal kapatma
+            const closeBtn = document.querySelector(".image-modal-close");
+            closeBtn.addEventListener('click', function() { 
+                modal.style.display = "none";
+            });
+            
+            // Modal dışına tıklayınca (karanlık alana) kapatma
+            window.addEventListener('click', function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
             });
         });
     </script>

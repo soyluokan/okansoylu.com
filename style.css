@@ -779,6 +779,7 @@ code {
     overflow-x: auto;
 }
 
+
 .security-item strong {
     color: var(--white);
     font-weight: 600;
@@ -1581,3 +1582,79 @@ code {
     margin-bottom: 10px;
 }
 
+/* Image Lightbox Modal ve Kalite Artırımı (Browser Render) */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    padding-top: 80px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 25, 47, 0.95);
+    backdrop-filter: blur(8px);
+    overflow: auto;
+}
+
+.image-modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(100, 255, 218, 0.15);
+    animation: zoomIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+.image-modal-caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: var(--lightest-slate);
+    padding: 20px 0;
+    font-size: 18px;
+    animation: zoomIn 0.4s ease;
+}
+
+.image-modal-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: var(--light-slate);
+    font-size: 45px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.image-modal-close:hover,
+.image-modal-close:focus {
+    color: var(--green);
+    text-decoration: none;
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+@keyframes zoomIn {
+    from {transform:scale(0.95); opacity:0;}
+    to {transform:scale(1); opacity:1;}
+}
+
+/* Tıklanabilir post resimleri için özellikler */
+.post-image {
+    cursor: zoom-in;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.post-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.1);
+}

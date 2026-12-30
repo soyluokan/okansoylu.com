@@ -6,6 +6,105 @@
     <title>Blog - Okan Soylu</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .sv-compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin: 22px 0 28px;
+        }
+        .sv-box {
+            background: var(--navy);
+            border: 1px solid var(--lightest-navy);
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+        .sv-box.bad { border-top: 3px solid #ff6b6b; }
+        .sv-box.good { border-top: 3px solid var(--green); }
+        .sv-box-title {
+            font-family: 'SF Mono', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+        .sv-box.bad .sv-box-title { color: #ff6b6b; }
+        .sv-box.good .sv-box-title { color: var(--green); }
+        .sv-box pre {
+            margin: 0;
+            font-family: 'SF Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--lightest-slate);
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: auto;
+        }
+        .sv-terminal {
+            background: #071120;
+            border: 1px solid var(--lightest-navy);
+            border-radius: 8px;
+            margin: 20px 0 26px;
+            overflow: hidden;
+        }
+        .sv-terminal-bar {
+            background: #0d1d35;
+            padding: 8px 14px;
+            font-family: 'SF Mono', monospace;
+            font-size: 12px;
+            color: var(--slate);
+            border-bottom: 1px solid var(--lightest-navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sv-terminal pre {
+            margin: 0;
+            padding: 14px 18px;
+            font-family: 'SF Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--lightest-slate);
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: auto;
+        }
+        .sv-cmd { color: var(--green); }
+        .sv-dim { color: var(--slate); }
+        .sv-warn { color: #ff6b6b; }
+        .sv-callout {
+            background: rgba(100, 255, 218, 0.05);
+            border-left: 4px solid var(--green);
+            padding: 14px 18px;
+            margin: 22px 0;
+            border-radius: 0 6px 6px 0;
+            color: var(--light-slate);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        .sv-table-wrap { overflow-x: auto; margin: 22px 0; }
+        .sv-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            color: var(--light-slate);
+            background: var(--navy);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .sv-table th {
+            background: rgba(100, 255, 218, 0.08);
+            color: var(--white);
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--lightest-navy);
+        }
+        .sv-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--lightest-navy);
+        }
+        .sv-table tr:last-child td { border-bottom: none; }
+    </style>
 </head>
 <body>
     <div class="side-menu">
@@ -19,6 +118,7 @@
         <nav>
             <ul id="blog-filters">
                 <li class="active"><a href="#" data-filter="all">Tüm Yazılar</a></li>
+                <li><a href="#" data-filter="siber-vatan">Siber Vatan</a></li>
                 <li><a href="#" data-filter="web">Web Güvenliği</a></li>
                 <li><a href="#" data-filter="network">Ağ Güvenliği</a></li>
             </ul>
@@ -33,6 +133,146 @@
 
     <main>
         <div class="blog-container">
+            <div class="project-item" data-category="siber-vatan web">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg, #0a192f 0%, #112240 100%); border: 1px solid rgba(100, 255, 218, 0.35); box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; text-align: center;">
+                        <span style="color: #64ffda; font-family: 'SF Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; line-height: 1.2;">SİBER VATAN</span>
+                        <span style="color: #e6f1ff; font-weight: 700; font-size: 1.05rem; margin-top: 4px; line-height: 1.2;">6. Hafta</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="#post-sv6">Siber Vatan 6. Hafta: Sunucu Tarafı Web Zafiyetleri (CMDi, LFI, File Upload, SSTI) ↗</a></h3>
+                    <p>Command Injection, LFI/RFI, Unrestricted File Upload ve SSTI zafiyetlerinin neden oluştuğunu, her biri için zafiyetli–güvenli kod karşılaştırmalarını ve Defense in Depth ilkelerini detaylıca inceledim.</p>
+                    <div class="tech-stack">
+                        <span>Siber Vatan</span>
+                        <span>Command Injection</span>
+                        <span>LFI / RFI</span>
+                        <span>File Upload</span>
+                        <span>SSTI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item" data-category="siber-vatan web">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg, #0a192f 0%, #112240 100%); border: 1px solid rgba(100, 255, 218, 0.35); box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; text-align: center;">
+                        <span style="color: #64ffda; font-family: 'SF Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; line-height: 1.2;">SİBER VATAN</span>
+                        <span style="color: #e6f1ff; font-weight: 700; font-size: 1.05rem; margin-top: 4px; line-height: 1.2;">5. Hafta</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="#post-sv5">Siber Vatan 5. Hafta: XSS ve SQL Injection — Zafiyetli vs Güvenli Kod Analizi ↗</a></h3>
+                    <p>Reflected, Stored, DOM-based ve Blind XSS türleri ile SQL Injection sınıflandırmalarını; PHP/Python zafiyetli–güvenli kod blokları ve HTTP çerez/CSP sertleştirmesiyle anlatıyorum.</p>
+                    <div class="tech-stack">
+                        <span>Siber Vatan</span>
+                        <span>XSS</span>
+                        <span>SQL Injection</span>
+                        <span>Prepared Statements</span>
+                        <span>CSP</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item" data-category="siber-vatan web">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg, #0a192f 0%, #112240 100%); border: 1px solid rgba(100, 255, 218, 0.35); box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; text-align: center;">
+                        <span style="color: #64ffda; font-family: 'SF Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; line-height: 1.2;">SİBER VATAN</span>
+                        <span style="color: #e6f1ff; font-weight: 700; font-size: 1.05rem; margin-top: 4px; line-height: 1.2;">4. Hafta</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="#post-sv4">Siber Vatan 4. Hafta: Modern Web Mimarisi, Burp Suite ve OWASP Top 10 (2025) ↗</a></h3>
+                    <p>Ham HTTP istek–yanıt analizi, Burp Suite Proxy/Repeater iş akışı, web keşif kontrol listesi, OWASP Top 10 (2025) risk tablosu ve erişim kontrolü (IDOR) kod karşılaştırması.</p>
+                    <div class="tech-stack">
+                        <span>Siber Vatan</span>
+                        <span>Burp Suite</span>
+                        <span>HTTP</span>
+                        <span>OWASP Top 10</span>
+                        <span>Access Control</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item" data-category="siber-vatan network">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg, #0a192f 0%, #112240 100%); border: 1px solid rgba(100, 255, 218, 0.35); box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; text-align: center;">
+                        <span style="color: #64ffda; font-family: 'SF Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; line-height: 1.2;">SİBER VATAN</span>
+                        <span style="color: #e6f1ff; font-weight: 700; font-size: 1.05rem; margin-top: 4px; line-height: 1.2;">3. Hafta</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="#post-sv3">Siber Vatan 3. Hafta: Lab Makineleri — FTP, NFS ve Redis Servis Güvenliği ↗</a></h3>
+                    <p>Lab makinelerinde incelediğim yanlış yapılandırılmış servisleri (FTP, NFS, Redis) terminal çıktıları, hatalı–güvenli yapılandırma dosyaları ve sıkılaştırma (hardening) adımlarıyla anlatıyorum.</p>
+                    <div class="tech-stack">
+                        <span>Siber Vatan</span>
+                        <span>NFS</span>
+                        <span>Redis</span>
+                        <span>FTP</span>
+                        <span>Hardening</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item" data-category="siber-vatan network">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg, #0a192f 0%, #112240 100%); border: 1px solid rgba(100, 255, 218, 0.35); box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; text-align: center;">
+                        <span style="color: #64ffda; font-family: 'SF Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; line-height: 1.2;">SİBER VATAN</span>
+                        <span style="color: #e6f1ff; font-weight: 700; font-size: 1.05rem; margin-top: 4px; line-height: 1.2;">2. Hafta</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="#post-sv2">Siber Vatan 2. Hafta: Ağ Trafiği (PCAP) Analizi, Linux Logları ve Nmap ↗</a></h3>
+                    <p>PCAP dosyasına 4 adımlı yaklaşım, Wireshark display filtreleri, tcpdump kayıt komutları, Linux auth.log/port inceleme ve Nmap parametre rehberi.</p>
+                    <div class="tech-stack">
+                        <span>Siber Vatan</span>
+                        <span>Wireshark</span>
+                        <span>tcpdump</span>
+                        <span>Linux</span>
+                        <span>Nmap</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item" data-category="siber-vatan network">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg, #0a192f 0%, #112240 100%); border: 1px solid rgba(100, 255, 218, 0.35); box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; text-align: center;">
+                        <span style="color: #64ffda; font-family: 'SF Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; line-height: 1.2;">SİBER VATAN</span>
+                        <span style="color: #e6f1ff; font-weight: 700; font-size: 1.05rem; margin-top: 4px; line-height: 1.2;">1. Hafta</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="#post-sv1">Siber Vatan 1. Hafta: Ağ Temelleri, Kriptoloji, OSINT ve LLM Güvenliği ↗</a></h3>
+                    <p>TCP/UDP ve HTTP katman akışı, Encoding–Hashing–Şifreleme farkları, güvenli parola saklama, pasif OSINT keşif komutları ve modern LLM uygulamalarındaki güvenlik riskleri.</p>
+                    <div class="tech-stack">
+                        <span>Siber Vatan</span>
+                        <span>Ağ Temelleri</span>
+                        <span>Kriptoloji</span>
+                        <span>OSINT</span>
+                        <span>LLM Güvenliği</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item" data-category="network">
+                <div class="project-image">
+                    <div style="background: linear-gradient(135deg, #111827 0%, #1f2937 100%); border: 1px solid rgba(255, 255, 255, 0.2); box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; text-align: center;">
+                        <span style="color: #64ffda; font-family: 'SF Mono', monospace; font-size: 0.72rem; letter-spacing: 1px; line-height: 1.2;">MEDIUM</span>
+                        <span style="color: #ffffff; font-weight: 700; font-size: 1.05rem; margin-top: 4px; line-height: 1.2;">MitM Lab</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3><a href="https://medium.com/@okisoy6/a%C4%9F-trafi%C4%9Fi-ele-ge%C3%A7irme-mitm-man-in-the-middle-sim%C3%BClasyonu-5c1068c73d09" target="_blank" rel="noopener noreferrer">Medium: Ağ Trafiği Ele Geçirme — MitM (Man-in-the-Middle) Simülasyonu ↗</a></h3>
+                    <p>Laboratuvar ortamında gerçekleştirdiğim Man-in-the-Middle (MitM) simülasyonu, ARP mekanizması, şifresiz HTTP trafiğinin yerel ağlardaki riskleri ve paket seviyesinde analiz üzerine Medium’da yayımladığım teknik inceleme.</p>
+                    <div class="tech-stack">
+                        <span>Medium</span>
+                        <span>MitM</span>
+                        <span>ARP</span>
+                        <span>Bettercap</span>
+                        <span>Ağ Analizi</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="project-item" data-category="network">
                 <div class="project-image">
                     <img src="images/mtsploit-logo.png" alt="Metasploit Logo" />
@@ -53,7 +293,7 @@
             <div class="project-item" data-category="web">
                 <div class="project-image">
                     <div style="background-color: #ff6633; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
-                        <span style="color: white; font-weight: 700; font-size: 1.5rem;">PortSwigger</span>
+                        <span style="color: white; font-weight: 700; font-size: 1.1rem;">PortSwigger</span>
                     </div>
                 </div>
                 <div class="project-content">
@@ -68,6 +308,714 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Siber Vatan 1. Hafta -->
+            <article id="post-sv1" class="blog-post" style="display: none;">
+                <div class="post-header">
+                    <a href="#" class="back-to-list" style="display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 18px; font-family: 'SF Mono', monospace;">← Tüm Yazılara Dön</a>
+                    <h2>Siber Vatan 1. Hafta: Ağ Temelleri, Kriptoloji, OSINT ve LLM Güvenliği</h2>
+                    <div class="post-meta">
+                        <span class="post-date">16 Kasım 2026</span>
+                        <span class="post-category">Siber Vatan / 1. Hafta</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="sv-callout">
+                        <strong style="color: var(--white);">📌 1. Hafta Özeti</strong><br>
+                        Siber güvenlikte araç kullanmaya geçmeden önce sistemin altta nasıl konuştuğunu bilmek her şeyi değiştiriyor. İlk haftada ağ katmanları, TCP/UDP farkı, Encoding–Hashing–Şifreleme ayrımı, pasif OSINT keşfi ve güncel bir alan olan LLM güvenliği üzerine temel notlarımı çıkardım.
+                    </div>
+
+                    <h3>1. Bir Web İsteği Arkada Nasıl Çalışır? (IP, Port, TCP/UDP)</h3>
+                    <p>Tarayıcıya bir adres yazdığımızda aslında üç katman birlikte iş görür. Bir bağlantıda sorun çıktığında veya log incelerken hangi bilginin hangi katmandan geldiğini bilmek çok zaman kazandırıyor:</p>
+
+                    <div class="sv-terminal">
+                        <div class="sv-terminal-bar"><span>Bağlantı Katmanları &amp; Örnek Akış</span><span>network-basics</span></div>
+                        <pre><span class="sv-cmd">HTTP / HTTPS</span>  → Uygulama katmanı: İstemci ne istiyor? (GET /login)
+<span class="sv-cmd">TCP / UDP</span>     → Taşıma katmanı: Paketler nasıl iletilecek?
+<span class="sv-cmd">IP</span>            → Ağ katmanı: Paket hangi makineye gidecek?
+
+<span class="sv-dim"># Örnek bir bağlantıyı okuma:</span>
+192.168.1.10:51824  ──▶  192.168.1.20:443 / TCP
+<span class="sv-dim">└─ kaynak IP:geçici port      └─ hedef IP:hedef port (HTTPS varsayılanı)</span></pre>
+                    </div>
+
+                    <div class="sv-table-wrap">
+                        <table class="sv-table">
+                            <thead>
+                                <tr>
+                                    <th>Özellik</th>
+                                    <th>TCP</th>
+                                    <th>UDP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Bağlantı</strong></td>
+                                    <td>3-Way Handshake (SYN → SYN-ACK → ACK)</td>
+                                    <td>Bağlantısız, tek yönlü datagramlar</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Güvenilirlik</strong></td>
+                                    <td>Kayıp paketi yeniden gönderir, sırayı korur</td>
+                                    <td>Teslim garantisi vermez (gerekirse uygulama yapar)</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Örnek Servisler</strong></td>
+                                    <td>HTTP/1.1–2, SSH, SMTP, SQL</td>
+                                    <td>DNS sorguları, QUIC (HTTP/3), VoIP</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Şifreleme</strong></td>
+                                    <td>Tek başına şifrelemez (TLS gerekir)</td>
+                                    <td>Tek başına şifrelemez (DTLS/QUIC gerekir)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2. Encoding vs. Hashing vs. Şifreleme</h3>
+                    <p>Özellikle yeni başlayanların en sık karıştırdığı konu: <em>"Base64 ile şifreledim"</em> demek yanlıştır. Base64 bir encoding yöntemidir, anahtar istemez ve herkes saniyesinde geri çevirebilir.</p>
+
+                    <div class="sv-table-wrap">
+                        <table class="sv-table">
+                            <thead>
+                                <tr>
+                                    <th>Yöntem</th>
+                                    <th>Temel Amaç</th>
+                                    <th>Geri Çözülür mü?</th>
+                                    <th>Örnekler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Encoding</strong></td>
+                                    <td>Veriyi farklı sistemler arasında bozulmadan taşımak</td>
+                                    <td>Evet (anahtar yok)</td>
+                                    <td>Base64, Base32, Hex, URL Encoding</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Hashing</strong></td>
+                                    <td>Bütünlük doğrulama ve parola özeti saklama</td>
+                                    <td>Hayır (tek yönlü)</td>
+                                    <td>SHA-256, bcrypt, Argon2 (MD5/SHA-1 güvensiz)</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Şifreleme</strong></td>
+                                    <td>Veriyi gizlemek (gizlilik + anahtar kontrolü)</td>
+                                    <td>Sadece doğru anahtarla</td>
+                                    <td>AES-256 (Simetrik), RSA / ECDSA (Asimetrik)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Hatalı Parola Saklama</div>
+                            <pre># Tuzsuz MD5 veya Base64 ile parola saklamak:
+import hashlib
+db_pass = hashlib.md5(password.encode()).hexdigest()
+# Gökkuşağı tabloları ve GPU ile saniyeler içinde kırılabilir!</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli Parola Saklama (bcrypt / Argon2)</div>
+                            <pre># Rastgele tuz (salt) + yavaş hash algoritması:
+import bcrypt
+hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt(rounds=12))
+# Her kullanıcı için benzersiz tuz, brute-force'a dayanıklı.</pre>
+                        </div>
+                    </div>
+
+                    <h3>3. OSINT (Pasif Bilgi Toplama) ve LLM Güvenliği</h3>
+                    <p>Hedefe tek bir aktif tarama paketi bile göndermeden önce DNS kayıtları, WHOIS bilgileri ve kamuya açık kaynaklardan sistemin fotoğrafını çıkarmak (OSINT) hem zaman kazandırır hem gürültü üretmez:</p>
+
+                    <div class="sv-terminal">
+                        <div class="sv-terminal-bar"><span>okan@lab-linux:~</span><span>pasif-osint</span></div>
+                        <pre><span class="sv-cmd">$ dig example.com A MX TXT +short</span>
+93.184.216.34
+10 mail.example.com.
+"v=spf1 include:_spf.example.com ~all"
+
+<span class="sv-cmd">$ whois example.com | grep -E "Registrar:|Creation Date:|Name Server:"</span>
+Registrar: Example Registrar Inc.
+Name Server: NS1.EXAMPLE.COM</pre>
+                    </div>
+
+                    <p>Haftanın en güncel modülü olan <strong>LLM Güvenliği</strong> kısmında ise yapay zeka destekli uygulamalarda (OWASP LLM Top 10) klasik web açıklarına ek olarak yeni bir risk sınıfı gördük: modelin sistem talimatlarını dışarı sızdırması, halüsinasyona aşırı güvenilmesi ve modele bağlanan araçların yetkisiz tetiklenmesi.</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Hatalı LLM Uygulama Tasarımı</div>
+                            <pre># Gizli API anahtarını veya yönetici kurallarını
+# doğrudan system prompt içine yazmak,
+# model çıktısını doğrulamadan SQL/shell'e vermek.</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli LLM Uygulama Tasarımı</div>
+                            <pre># Sırları prompt'ta değil sunucu tarafında tutmak,
+# modele bağlı araçlara en az yetki (Least Privilege)
+# vermek ve tüm model çıktılarını şema ile doğrulamak.</pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Siber Vatan 2. Hafta -->
+            <article id="post-sv2" class="blog-post" style="display: none;">
+                <div class="post-header">
+                    <a href="#" class="back-to-list" style="display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 18px; font-family: 'SF Mono', monospace;">← Tüm Yazılara Dön</a>
+                    <h2>Siber Vatan 2. Hafta: Ağ Trafiği (PCAP) Analizi, Linux Logları ve Nmap</h2>
+                    <div class="post-meta">
+                        <span class="post-date">23 Kasım 2026</span>
+                        <span class="post-category">Siber Vatan / 2. Hafta</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="sv-callout">
+                        <strong style="color: var(--white);">📌 2. Hafta Özeti</strong><br>
+                        İkinci haftada "sistemde ve ağda şu an ne dönüyor?" sorusuna cevap vermeyi öğrendik. Binlerce paketlik PCAP dosyalarını sistematik inceleme, Linux loglarından anomali yakalama ve Nmap ile doğru servis keşfi bu haftanın ana odağıydı.
+                    </div>
+
+                    <h3>1. PCAP Dosyasına İlk Bakış: 4 Adımlı Analiz Akışı</h3>
+                    <p>Bir PCAP dosyasını açıp 1. paketten aşağıya doğru tek tek okumaya çalışmak vakit kaybı. Bunun yerine şu 4 adımı izlediğimde şüpheli trafiği çok daha hızlı yakalıyorum:</p>
+                    <ul>
+                        <li><strong>Adım 1 — Genel Fotoğraf:</strong> Wireshark’ta <em>Statistics → Protocol Hierarchy</em> ile beklenmedik protokolleri (HTTP, DNS, FTP, SMB), <em>Endpoints</em> ve <em>Conversations</em> ile en çok konuşan IP çiftlerini bul.</li>
+                        <li><strong>Adım 2 — Trafiği Daralt:</strong> Display filter kullanarak ekranda sadece ilgili IP, port veya protokolü bırak.</li>
+                        <li><strong>Adım 3 — Konuşmayı Bütün Oku:</strong> Tek paket eksik kalır; <em>Follow → TCP Stream</em> ile istemci–sunucu yazışmasının tamamını gör.</li>
+                        <li><strong>Adım 4 — Dosyaları Çıkar:</strong> Ağdan dosya aktarıldıysa <em>File → Export Objects</em> ile doğrudan dışarı al.</li>
+                    </ul>
+
+                    <div class="sv-terminal">
+                        <div class="sv-terminal-bar"><span>Wireshark Display Filters &amp; tcpdump</span><span>pcap-analiz</span></div>
+                        <pre><span class="sv-dim"># Wireshark: Belirli bir IP ile HTTP trafiğini daralt</span>
+<span class="sv-cmd">ip.addr == 10.10.20.15 &amp;&amp; http</span>
+
+<span class="sv-dim"># Wireshark: Port taraması şüphesi (SYN var, ACK yok)</span>
+<span class="sv-cmd">tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</span>
+
+<span class="sv-dim"># tcpdump: Belirli arayüzde sadece 80 ve 53 portlarını PCAP'e kaydet</span>
+<span class="sv-cmd">$ sudo tcpdump -i eth0 -nn -s 0 port 80 or port 53 -w analiz.pcap</span>
+tcpdump: listening on eth0, link-type EN10MB (Ethernet)
+428 packets captured</pre>
+                    </div>
+
+                    <h3>2. Linux Sunucuda Hızlı Log ve Soket Analizi</h3>
+                    <p>Linux tarafında dosya izinleri (<strong>chmod</strong>, <strong>chown</strong>), süreç takibi ve log filtreleme komutlarını boru hattıyla (pipe) birleştirmek olay müdahalesinde ciddi hız kazandırıyor:</p>
+
+                    <div class="sv-terminal">
+                        <div class="sv-terminal-bar"><span>okan@lab-linux:~</span><span>bash</span></div>
+                        <pre><span class="sv-dim"># Dinleyen TCP/UDP portlarını ve arkasındaki servisleri listele</span>
+<span class="sv-cmd">$ ss -tulnp</span>
+Netid  State   Local Address:Port   Process
+tcp    LISTEN  0.0.0.0:22           users:(("sshd",pid=812,fd=3))
+tcp    LISTEN  0.0.0.0:80           users:(("nginx",pid=1044,fd=6))
+tcp    LISTEN  127.0.0.1:6379       users:(("redis-server",pid=921,fd=6))
+
+<span class="sv-dim"># SSH başarısız giriş denemelerini IP bazlı özetle</span>
+<span class="sv-cmd">$ grep "Failed password" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head -5</span>
+    184 192.168.56.102
+     12 192.168.56.109</pre>
+                    </div>
+
+                    <h3>3. Nmap ile Kontrollü Keşif</h3>
+                    <p>Açık bir port tek başına güvenlik açığı demek değildir; asıl mesele o portta hangi servis sürümünün çalıştığı ve dışarıya gerçekten açık olması gerekip gerekmediğidir.</p>
+
+                    <div class="sv-table-wrap">
+                        <table class="sv-table">
+                            <thead>
+                                <tr>
+                                    <th>Parametre</th>
+                                    <th>Ne Yapar?</th>
+                                    <th>Pratik Kullanım</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>-sS</strong></td>
+                                    <td>TCP SYN (yarı-açık) taraması</td>
+                                    <td>Hızlı ve standart port keşfi</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>-sV</strong></td>
+                                    <td>Servis ve sürüm tespiti</td>
+                                    <td>Eski veya zafiyetli sürümleri belirleme</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>-p-</strong></td>
+                                    <td>Tüm 65.535 TCP portunu tarar</td>
+                                    <td>Varsayılan dışındaki özel portları kaçırmamak için</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>-oA</strong></td>
+                                    <td>Çıktıyı 3 formatta kaydeder</td>
+                                    <td>Raporlama sırasında kanıt ve geriye dönük inceleme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Siber Vatan 3. Hafta -->
+            <article id="post-sv3" class="blog-post" style="display: none;">
+                <div class="post-header">
+                    <a href="#" class="back-to-list" style="display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 18px; font-family: 'SF Mono', monospace;">← Tüm Yazılara Dön</a>
+                    <h2>Siber Vatan 3. Hafta: Lab Makineleri — FTP, NFS ve Redis Servis Güvenliği</h2>
+                    <div class="post-meta">
+                        <span class="post-date">30 Kasım 2026</span>
+                        <span class="post-category">Siber Vatan / 3. Hafta</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="sv-callout">
+                        <strong style="color: var(--white);">📌 3. Hafta Özeti</strong><br>
+                        Üçüncü hafta tamamen laboratuvar makineleri üzerinde geçti. Çözdüğüm senaryolardan çıkardığım en net ders şu: Sistemlerin çoğu karmaşık bir sıfır gün açığından değil, unutulmuş tek satırlık hatalı yapılandırmalardan (misconfiguration) dolayı risk altına giriyor.
+                    </div>
+
+                    <h3>1. NFS (2049/tcp): Herkese Açık Paylaşımlar</h3>
+                    <p>Linux makineler arasında dosya paylaşımı sağlayan NFS’te erişim kuralları gevşek bırakılırsa, ağdaki başka bir istemci uzak dizini kendi bilgisayarına bağlayıp (mount edip) içindeki dosyalara erişebiliyor.</p>
+
+                    <div class="sv-terminal">
+                        <div class="sv-terminal-bar"><span>okan@lab-kali:~</span><span>nfs-kesif</span></div>
+                        <pre><span class="sv-cmd">$ nmap -sV -p 111,2049 10.10.20.40</span>
+PORT     STATE SERVICE VERSION
+111/tcp  open  rpcbind 2-4
+2049/tcp open  nfs     3-4
+
+<span class="sv-cmd">$ showmount -e 10.10.20.40</span>
+Export list for 10.10.20.40:
+<span class="sv-warn">/srv/share *</span></pre>
+                    </div>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Hatalı /etc/exports</div>
+                            <pre>/srv/share *(rw,sync,no_root_squash)
+
+# *              → Tüm ağa açık
+# rw             → Yazma izni var
+# no_root_squash → İstemci root yetkisi sunucuda da geçerli</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli /etc/exports</div>
+                            <pre>/srv/share 10.10.20.0/24(ro,sync,root_squash)
+
+# 10.10.20.0/24 → Sadece yetkili alt ağ
+# ro            → Salt okunur
+# root_squash   → Uzak root yetkisiz kullanıcıya düşürülür</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. Redis (6379/tcp): Şifresiz ve Dışa Açık Bellek Deposu</h3>
+                    <p>Redis genelde oturum token’larını ve önbellek verilerini tutar. Dış ağa açık ve kimlik doğrulamasız bırakıldığında <strong>INFO</strong>, <strong>SCAN 0</strong> ve <strong>TYPE / GET</strong> komutlarıyla içerideki oturum kayıtları okunabiliyor. Büyük sistemlerde sunucuyu kilitleyen <strong>KEYS *</strong> yerine cursor tabanlı <strong>SCAN 0</strong> kullanmak gerekir.</p>
+
+                    <div class="sv-terminal">
+                        <div class="sv-terminal-bar"><span>redis-cli -h 10.10.20.45 -p 6379</span><span>redis-audit</span></div>
+                        <pre><span class="sv-cmd">10.10.20.45:6379&gt; PING</span>
+PONG
+<span class="sv-cmd">10.10.20.45:6379&gt; SCAN 0 MATCH session:*</span>
+1) "0"
+2) 1) "session:user-569"
+   2) "session:admin-001"
+<span class="sv-cmd">10.10.20.45:6379&gt; TYPE session:admin-001</span>
+string</pre>
+                    </div>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Hatalı redis.conf</div>
+                            <pre>bind 0.0.0.0
+protected-mode no
+# requirepass satırı kapalı (şifresiz)</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Sıkılaştırılmış redis.conf</div>
+                            <pre>bind 127.0.0.1 ::1
+protected-mode yes
+requirepass &lt;guclu-uzun-parola&gt;
+# Redis 6+ için rol bazlı ACL kuralları</pre>
+                        </div>
+                    </div>
+
+                    <h3>3. FTP (21/tcp): Anonim Giriş ve Şifresiz Trafik</h3>
+                    <p>FTP trafiği açık metin olarak iletir; üstüne bir de anonim oturum açık unutulursa sunucudaki hassas dosyalar herkese açılmış olur.</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Güvensiz vsftpd.conf</div>
+                            <pre>anonymous_enable=YES
+chroot_local_user=NO
+ssl_enable=NO</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli Yaklaşım</div>
+                            <pre># Mümkünse FTP yerine SFTP (SSH) kullan
+anonymous_enable=NO
+chroot_local_user=YES
+ssl_enable=YES</pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Siber Vatan 4. Hafta -->
+            <article id="post-sv4" class="blog-post" style="display: none;">
+                <div class="post-header">
+                    <a href="#" class="back-to-list" style="display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 18px; font-family: 'SF Mono', monospace;">← Tüm Yazılara Dön</a>
+                    <h2>Siber Vatan 4. Hafta: Modern Web Mimarisi, Burp Suite ve OWASP Top 10 (2025)</h2>
+                    <div class="post-meta">
+                        <span class="post-date">7 Aralık 2026</span>
+                        <span class="post-category">Siber Vatan / 4. Hafta</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="sv-callout">
+                        <strong style="color: var(--white);">📌 4. Hafta Özeti</strong><br>
+                        Dördüncü haftayla birlikte web güvenliğine tam giriş yaptık. Bir web uygulamasını körlemesine test etmek yerine önce HTTP trafiğini ham haliyle okumayı (Burp Suite), saldırı yüzeyini haritalamayı ve OWASP Top 10 (2025) risklerini kod karşılıklarıyla anlamayı çalıştım.
+                    </div>
+
+                    <h3>1. İsteği Ham Haliyle Okumak (Burp Suite Akışı)</h3>
+                    <p>Tarayıcılar form verilerini otomatik kodladığı ve arka planda ek API istekleri attığı için sadece arayüzden bakarak ne olup bittiğini anlamak zor. Burp Suite üzerinde <strong>Target Scope</strong> belirleyip <strong>Proxy → HTTP History → Repeater</strong> akışını kullandığımda tek bir parametreyi değiştirip durum kodu, yanıt boyutu ve başlık farklarını net görebiliyorum:</p>
+
+                    <div class="sv-terminal">
+                        <div class="sv-terminal-bar"><span>Burp Suite Repeater — HTTP Request / Response</span><span>http</span></div>
+                        <pre><span class="sv-cmd">GET /api/orders/1042 HTTP/1.1</span>
+Host: app.example.local
+Cookie: session_id=9f8a7c2d...
+
+<span class="sv-dim">--- Sunucu Yanıtı ---</span>
+<span class="sv-cmd">HTTP/1.1 200 OK</span>
+Content-Type: application/json
+<span class="sv-warn">X-Powered-By: Express 4.17.1</span>   <span class="sv-dim">&lt;-- Gereksiz sürüm ifşası</span>
+<span class="sv-warn">Set-Cookie: session_id=...; Path=/</span>   <span class="sv-dim">&lt;-- HttpOnly &amp; Secure eksik</span></pre>
+                    </div>
+
+                    <h3>2. Web Keşif Kontrol Listem</h3>
+                    <ul>
+                        <li><strong>Teknoloji &amp; Başlık Analizi:</strong> Yanıt başlıklarından sunucu, framework, cookie bayrakları ve eksik güvenlik başlıklarını kontrol et.</li>
+                        <li><strong>Kapsam Haritalama:</strong> WHOIS, DNS/subdomain, <strong>robots.txt</strong>, <strong>sitemap.xml</strong> ve açık kalmış yönetim/yedek dizinlerini incele.</li>
+                        <li><strong>Yetki Sınırları:</strong> Normal kullanıcı oturumu ile başka bir kullanıcının ID’sine veya yönetici uç noktasına istek atıldığında sunucunun gerçekten yetki kontrolü yapıp yapmadığını doğrula.</li>
+                    </ul>
+
+                    <h3>3. OWASP Top 10 (2025): Broken Access Control (IDOR) Örneği</h3>
+                    <p>OWASP listesinin zirvesindeki <strong>Broken Access Control</strong> hatası genelde çok basit bir dalgınlıktan doğuyor: Geliştirici kullanıcı giriş yaptı mı diye bakıyor ama <em>"bu kayıt gerçekten bu kullanıcıya mı ait?"</em> kontrolünü unutuyor.</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Zafiyetli API (IDOR Riski)</div>
+                            <pre>@app.get("/api/orders/&lt;int:order_id&gt;")
+@login_required
+def get_order(order_id):
+    # Sadece ID'ye bakıyor, sipariş kime ait kontrol etmiyor!
+    return Order.query.get_or_404(order_id).to_dict()</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli API (Sahiplik Doğrulaması)</div>
+                            <pre>@app.get("/api/orders/&lt;int:order_id&gt;")
+@login_required
+def get_order(order_id):
+    order = Order.query.filter_by(
+        id=order_id, user_id=current_user.id
+    ).first_or_404()
+    return order.to_dict()</pre>
+                        </div>
+                    </div>
+
+                    <div class="sv-table-wrap">
+                        <table class="sv-table">
+                            <thead>
+                                <tr>
+                                    <th>OWASP Risk Alanı</th>
+                                    <th>Tipik Hata</th>
+                                    <th>Temel Savunma</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Broken Access Control</strong></td>
+                                    <td>Yetki kontrolünün sadece arayüzde yapılması</td>
+                                    <td>Her istekte sunucu tarafı rol/sahiplik kontrolü</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Security Misconfiguration</strong></td>
+                                    <td>Açık debug modu, varsayılan hesap, eksik başlıklar</td>
+                                    <td>Sıkılaştırma checklist’i ve otomatik denetim</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Injection</strong></td>
+                                    <td>Girdinin sorgu/komuta doğrudan eklenmesi</td>
+                                    <td>Parametreli sorgu + beyaz liste doğrulaması</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Logging &amp; Monitoring</strong></td>
+                                    <td>Kritik işlem ve hataların loglanmaması</td>
+                                    <td>Merkezi loglama, korelasyon ve alarm kuralları</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Siber Vatan 5. Hafta -->
+            <article id="post-sv5" class="blog-post" style="display: none;">
+                <div class="post-header">
+                    <a href="#" class="back-to-list" style="display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 18px; font-family: 'SF Mono', monospace;">← Tüm Yazılara Dön</a>
+                    <h2>Siber Vatan 5. Hafta: XSS ve SQL Injection — Zafiyetli vs Güvenli Kod Analizi</h2>
+                    <div class="post-meta">
+                        <span class="post-date">14 Aralık 2026</span>
+                        <span class="post-category">Siber Vatan / 5. Hafta</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="sv-callout">
+                        <strong style="color: var(--white);">📌 5. Hafta Özeti</strong><br>
+                        Web güvenliğinin iki klasik ama hâlâ en kritik zafiyeti olan XSS ve SQL Injection’da temel mesele aynı: <strong>Veri ile çalıştırılabilir kodu birbirinden ayırmamak.</strong> Bu hafta her ikisinin türlerini ve kod seviyesindeki kalıcı çözümlerini çalıştım.
+                    </div>
+
+                    <h3>1. Cross-Site Scripting (XSS) Türleri</h3>
+                    <p>Kullanıcıdan gelen metin HTML karakterleri dönüştürülmeden sayfaya basıldığında, tarayıcı bunu düz yazı yerine kod olarak yorumlayabiliyor.</p>
+
+                    <div class="sv-table-wrap">
+                        <table class="sv-table">
+                            <thead>
+                                <tr>
+                                    <th>XSS Türü</th>
+                                    <th>Nerede Tetiklenir?</th>
+                                    <th>Etki / Risk</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Reflected</strong></td>
+                                    <td>Anlık arama veya hata mesajı yanıtında</td>
+                                    <td>Orta–Yüksek (link tıklaması gerekir)</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Stored</strong></td>
+                                    <td>Veritabanında saklanan yorum/profil alanında</td>
+                                    <td>Kritik (sayfayı açan herkesi etkiler)</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>DOM-based</strong></td>
+                                    <td>İstemci JS kodunun DOM’u güvensiz güncellemesinde</td>
+                                    <td>Yüksek (sunucu logunda görünmeyebilir)</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Blind</strong></td>
+                                    <td>Yönetici/destek panelinde kayıt açılınca</td>
+                                    <td>Kritik (yetkili oturumları hedef alır)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Zafiyetli PHP Kodu (XSS)</div>
+                            <pre>&lt;?php
+$q = $_GET['q'] ?? '';
+// Girdi doğrudan HTML içine basılıyor:
+echo "&lt;p&gt;Aranan: " . $q . "&lt;/p&gt;";
+?&gt;</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli PHP Kodu (Output Encoding)</div>
+                            <pre>&lt;?php
+$q = $_GET['q'] ?? '';
+$safe = htmlspecialchars($q, ENT_QUOTES, 'UTF-8');
+echo "&lt;p&gt;Aranan: " . $safe . "&lt;/p&gt;";
+?&gt;</pre>
+                        </div>
+                    </div>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Eksik Çerez &amp; Başlık Ayarı</div>
+                            <pre>Set-Cookie: session_id=9f8a7c...; Path=/
+# JS ile document.cookie okunabilir
+# Content-Security-Policy (CSP) tanımlı değil</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Sertleştirilmiş Çerez &amp; CSP</div>
+                            <pre>Set-Cookie: session_id=9f8a7c...; HttpOnly; Secure; SameSite=Lax
+Content-Security-Policy: default-src 'self'; script-src 'self'</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. SQL Injection: In-Band vs. Blind ve Kalıcı Çözüm</h3>
+                    <p>Geliştirici kullanıcı girdisini doğrudan SQL sorgu metnine eklediğinde, girdi sorgunun mantığını değiştirebiliyor. Sonuç ekranda doğrudan görünüyorsa <strong>In-Band (UNION / Error-based)</strong>, görünmeyip sadece sayfa davranışı veya yanıt süresi değişiyorsa <strong>Blind (Boolean / Time-based)</strong> analiz gerekiyor. Tek tırnak yasaklamak çözüm değildir; tek kalıcı çözüm <strong>Prepared Statements</strong> kullanmaktır:</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Zafiyetli Sorgu (String Birleştirme)</div>
+                            <pre># Python / DB-API
+query = "SELECT id, email FROM users WHERE username = '" + user + "'"
+cursor.execute(query)
+
+# Girdi sorgu yapısının parçası haline gelir!</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli Sorgu (Prepared Statement)</div>
+                            <pre># Python / DB-API
+query = "SELECT id, email FROM users WHERE username = %s"
+cursor.execute(query, (user,))
+
+# Veritabanı motoru girdiyi her zaman düz veri olarak bağlar.</pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Siber Vatan 6. Hafta -->
+            <article id="post-sv6" class="blog-post" style="display: none;">
+                <div class="post-header">
+                    <a href="#" class="back-to-list" style="display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 18px; font-family: 'SF Mono', monospace;">← Tüm Yazılara Dön</a>
+                    <h2>Siber Vatan 6. Hafta: Sunucu Tarafı Web Zafiyetleri (CMDi, LFI, File Upload, SSTI)</h2>
+                    <div class="post-meta">
+                        <span class="post-date">21 Aralık 2026</span>
+                        <span class="post-category">Siber Vatan / 6. Hafta</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <div class="sv-callout">
+                        <strong style="color: var(--white);">📌 6. Hafta — Büyük Resim</strong><br>
+                        Bu 4 zafiyet farklı isimlere sahip olsa da hepsinin arkasında tek bir hata var: <strong>Kullanıcıdan gelen veriyi kontrol etmeden doğrudan sunucudaki kritik bir bileşene (shell, dosya sistemi veya şablon motoru) teslim etmek.</strong>
+                    </div>
+
+                    <div class="sv-table-wrap">
+                        <table class="sv-table">
+                            <thead>
+                                <tr>
+                                    <th>Zafiyet</th>
+                                    <th>Girdi Nereye Gidiyor?</th>
+                                    <th>En Güçlü Savunma</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>Command Injection</strong></td>
+                                    <td>İşletim sistemi kabuğuna (shell)</td>
+                                    <td>Shell çağırmamak + argüman listesi + beyaz liste</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>LFI / RFI</strong></td>
+                                    <td>Dosya dahil etme (include) fonksiyonuna</td>
+                                    <td>Sabit sayfa haritası (allowlist) + realpath</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>File Upload</strong></td>
+                                    <td>Sunucunun dosya yükleme klasörüne</td>
+                                    <td>UUID isim + web kökü dışı + script çalıştırmayı kapat</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--green);"><strong>SSTI</strong></td>
+                                    <td>Sunucu tarafı şablon motoruna</td>
+                                    <td>Veriyi şablona yapıştırmamak, değişken olarak geçmek</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>1. Command Injection: Kara Liste Neden Yetmez?</h3>
+                    <p>Bir uygulama arka planda <strong>nslookup</strong> veya <strong>ping</strong> çalıştırırken kullanıcı girdisini direkt shell komutuna yapıştırırsa sorun başlar. Lab çalışmalarında şunu net gördüm: <em>"Birkaç yasaklı kelimeyi engelleyeyim"</em> (kara liste) yaklaşımı kabuk dillerinin esnekliği yüzünden kalıcı koruma sağlamıyor. Ekranda çıktı görünmeyen <strong>Blind</strong> senaryolarda ise yanıt süresi ve sunucu logları mutlaka birlikte incelenmeli.</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Zafiyetli Kod (shell=True)</div>
+                            <pre>import subprocess
+
+domain = request.form["query"]
+# Girdi doğrudan shell'e gidiyor:
+out = subprocess.check_output(
+    f"nslookup {domain}", shell=True
+)</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli Kod (Whitelist + shell=False)</div>
+                            <pre>import re, subprocess
+
+domain = request.form["query"]
+if not re.fullmatch(r"[a-zA-Z0-9.-]{1,253}", domain):
+    raise ValueError("Geçersiz alan adı")
+
+out = subprocess.check_output(
+    ["nslookup", domain], shell=False
+)</pre>
+                        </div>
+                    </div>
+
+                    <h3>2. Path Traversal vs. LFI (Local File Inclusion)</h3>
+                    <p>En çok karıştırılan iki kavram: <strong>Path Traversal</strong> sunucudaki dosyanın içeriğini yalnızca <em>okur</em>. <strong>LFI</strong> ise dosyayı uygulamanın bir parçası olarak <em>dahil eder</em>; dahil edilen dosya sunucunun yorumladığı bir dilde kod içeriyorsa sadece okunmaz, çalıştırılabilir de.</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Zafiyetli PHP (Dinamik Include)</div>
+                            <pre>&lt;?php
+// Kullanıcı dosya yolunu doğrudan belirliyor:
+$page = $_GET['page'];
+include("pages/" . $page);
+?&gt;</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli PHP (Sabit Allowlist)</div>
+                            <pre>&lt;?php
+$allowed = [
+    'home'    =&gt; __DIR__ . '/pages/home.php',
+    'contact' =&gt; __DIR__ . '/pages/contact.php',
+];
+$page = $_GET['page'] ?? 'home';
+include $allowed[$page] ?? $allowed['home'];
+?&gt;</pre>
+                        </div>
+                    </div>
+
+                    <h3>3. Unrestricted File Upload: 3 Yanılgı ve Doğru Mimari</h3>
+                    <p>Dosya yüklemede en sık düşülen 3 yanılgı: tarayıcıda sadece <strong>.jpg</strong> seçtirmeyi yeterli sanmak, istemciden gelen <strong>Content-Type</strong> başlığına güvenmek ve sadece <strong>.php</strong> uzantısını yasaklamak.</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Zafiyetli Yükleme Akışı</div>
+                            <pre># Kullanıcının verdiği isimle doğrudan
+# web kök dizinine kaydediliyor:
+save_path = "/var/www/html/uploads/" + file.filename
+file.save(save_path)</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli Yükleme Akışı</div>
+                            <pre># 1) Sunucuda uzantı + magic bytes beyaz listesi
+# 2) Rastgele UUID dosya adı
+# 3) Web kökü dışında / script çalıştırmaya kapalı alan
+safe_name = f"{uuid.uuid4()}.jpg"
+save_path = os.path.join("/srv/app-uploads", safe_name)</pre>
+                        </div>
+                    </div>
+
+                    <h3>4. SSTI vs. XSS ve Güvenli Şablon Kullanımı</h3>
+                    <p>Kısaca: <strong>XSS tarayıcıda</strong> çalışır, <strong>SSTI doğrudan sunucuda</strong> çalışır. Geliştirici kullanıcı verisini şablona değişken olarak vermek yerine doğrudan şablon metnine yapıştırırsa, şablon motoru bunu düz yazı değil kod olarak değerlendirir:</p>
+
+                    <div class="sv-compare">
+                        <div class="sv-box bad">
+                            <div class="sv-box-title">❌ Zafiyetli Flask / Jinja2</div>
+                            <pre>name = request.args.get("name", "")
+# Girdi şablon metnine birleştiriliyor:
+template = f"&lt;h1&gt;Merhaba {name}&lt;/h1&gt;"
+return render_template_string(template)</pre>
+                        </div>
+                        <div class="sv-box good">
+                            <div class="sv-box-title">✅ Güvenli Flask / Jinja2</div>
+                            <pre>name = request.args.get("name", "")
+# Girdi ayrı parametre/değişken olarak verilir:
+return render_template("profil.html", name=name)</pre>
+                        </div>
+                    </div>
+
+                    <div class="sv-callout">
+                        <strong style="color: var(--white);">💡 Kapanış — Defense in Depth (Derinlemesine Savunma)</strong><br>
+                        Güvenliği asla tek bir kelime filtresine bağlamamak gerekiyor. Doğru API kullanımı, sıkı beyaz liste (allowlist), web sunucusunu <strong>root</strong> yerine kısıtlı kullanıcıyla (<strong>www-data</strong>) çalıştırmak ve logları düzenli izlemek bir araya geldiğinde sistem gerçek anlamda sağlamlaşıyor.
+                    </div>
+                </div>
+            </article>
 
             <!-- Tam blog yazısı -->
             <article id="post1" class="blog-post" style="display: none;">
@@ -219,9 +1167,11 @@
             
             projectLinks.forEach(link => {
                 link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
                     const targetId = this.getAttribute('href');
+                    if (!targetId || !targetId.startsWith('#')) {
+                        return;
+                    }
+                    e.preventDefault();
                     
                     // Tüm proje kartlarını gizle
                     const projectItems = document.querySelectorAll('.project-item');
@@ -231,6 +1181,27 @@
                     
                     // Sadece seçili olan blog içeriğini göster
                     document.querySelector(targetId).style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            // Yazı içindeki "Tüm Yazılara Dön" bağlantıları
+            document.querySelectorAll('.back-to-list').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.blog-post').forEach(post => {
+                        post.style.display = 'none';
+                    });
+                    const activeFilter = document.querySelector('#blog-filters li.active a').getAttribute('data-filter');
+                    document.querySelectorAll('.project-item').forEach(project => {
+                        const categories = (project.getAttribute('data-category') || '').split(' ');
+                        if (activeFilter === 'all' || categories.includes(activeFilter)) {
+                            project.style.display = '';
+                        } else {
+                            project.style.display = 'none';
+                        }
+                    });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 });
             });
 
@@ -260,7 +1231,8 @@
                     // Proje (blog) kartlarını filtreye göre göster/gizle
                     const projectItems = document.querySelectorAll('.project-item');
                     projectItems.forEach(project => {
-                        if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        const categories = (project.getAttribute('data-category') || '').split(' ');
+                        if (filter === 'all' || categories.includes(filter)) {
                             project.style.display = ''; // CSS'teki orijinal varsayılan değere (grid) döner
                         } else {
                             project.style.display = 'none';
